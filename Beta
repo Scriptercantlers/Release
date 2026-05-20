@@ -15,7 +15,7 @@ local LocalPlayer = Players.LocalPlayer
 local ReplicatedStorage = cloneref(game:GetService("ReplicatedStorage"))
 
 local cheat = {
-    Library = loadstring(game:HttpGet('https://raw.githubusercontent.com/violin-suzutsuki/LinoriaLib/main/Library.lua'))(),
+    Library = loadstring(game:HttpGet('https://raw.githubusercontent.com/some1strange/builds/refs/heads/main/LinoriaModded.lua'))(),
     drawings = {},
     connections = {}
 }
@@ -1837,6 +1837,3 @@ waterGroup:AddSlider('WaveSizeSlider', {
     Rounding = 1, 
     Callback = function(v) game.Workspace.Terrain.WaterWaveSize = v end 
 })
-
-cheat.Library:Init()
-
