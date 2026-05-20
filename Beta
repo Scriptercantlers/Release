@@ -1,5 +1,4 @@
-- ДАЛЬШЕ ИДЕТ ТВОЙ ОСНОВНОЙ СКРИПТ
--- local MY_CHEAT_TITLE = "PRIVATE EXTERNAL"
+local MY_CHEAT_TITLE = "Waster ware"
 local ACCENT_COLOR = Color3.fromRGB(255, 0, 80)
 
 local workspace = cloneref(game:GetService("Workspace"))
@@ -478,7 +477,7 @@ miscGroup:AddToggle('ui_meme_img', { Text = 'Картинка на экране'
 -- [ КАСТОМНЫЙ ЧАТ ВНУТРИ СКРИПТА (ОБХОД БЛОКИРОВКИ ИГРЫ) ]
 -- ========================================================================
 local ChatGui = Instance.new("ScreenGui", guiParent)
-ChatGui.Name = "CustomCheatChat"
+ChatGui.Name = "CustomWasterWareChat"
 ChatGui.Enabled = true
 ChatGui.ResetOnSpawn = false
 
@@ -633,7 +632,7 @@ end)
 task.spawn(function()
     if not LocalPlayer.Character then LocalPlayer.CharacterAdded:Wait() end
     task.wait(3)
-    local sysMsg = string.format("Система-игрок(%s) заинжектил чит! На этом сервере))", LocalPlayer.Name)
+    local sysMsg = string.format("Система-игрок(%s) заинжектил Waster ware! На этом сервере))", LocalPlayer.Name)
     systemMessages[sysMsg] = true
     sendChatMessage(sysMsg)
     handleIncomingMessage("Система", sysMsg)
@@ -1835,3 +1834,4 @@ waterGroup:AddSlider('WaveSizeSlider', {
     Rounding = 1, 
     Callback = function(v) game.Workspace.Terrain.WaterWaveSize = v end 
 })
+
