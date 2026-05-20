@@ -3,6 +3,9 @@ local ACCENT_COLOR = Color3.fromRGB(255, 0, 80)
 
 local workspace = cloneref(game:GetService("Workspace"))
 local Players = cloneref(game:GetService("Players"))
+
+repeat task.wait() until Players.LocalPlayer
+
 local RunService = cloneref(game:GetService("RunService"))
 local CollectionService = cloneref(game:GetService("CollectionService"))
 local Lighting = cloneref(game:GetService("Lighting"))
@@ -12,7 +15,7 @@ local LocalPlayer = Players.LocalPlayer
 local ReplicatedStorage = cloneref(game:GetService("ReplicatedStorage"))
 
 local cheat = {
-    Library = loadstring(game:HttpGet('https://raw.githubusercontent.com/some1strange/builds/refs/heads/main/LinoriaModded.lua'))(),
+    Library = loadstring(game:HttpGet('https://raw.githubusercontent.com/violin-suzutsuki/LinoriaLib/main/Library.lua'))(),
     drawings = {},
     connections = {}
 }
@@ -1834,4 +1837,6 @@ waterGroup:AddSlider('WaveSizeSlider', {
     Rounding = 1, 
     Callback = function(v) game.Workspace.Terrain.WaterWaveSize = v end 
 })
+
+cheat.Library:Init()
 
