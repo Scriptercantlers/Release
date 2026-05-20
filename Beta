@@ -13,9 +13,178 @@ local UserInputService = cloneref(game:GetService("UserInputService"))
 local Camera = workspace.CurrentCamera
 local LocalPlayer = Players.LocalPlayer
 local ReplicatedStorage = cloneref(game:GetService("ReplicatedStorage"))
+9
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+local Toggles = setmetatable({}, {
+    __index = function(self, key)
+        if Rayfield.Flags[key] then return { Value = Rayfield.Flags[key].CurrentValue } end
+        return { Value = false }
+    end
+})
+
+local Options = setmetatable({}, {
+    __index = function(self, key)
+        if Rayfield.Flags[key] then 
+            local v = Rayfield.Flags[key].CurrentValue 
+            if type(v) == "table" and v[1] then return { Value = v[1] } end
+            return { Value = v } 
+        end
+        return { Value = nil }
+    end
+})
+
+if getgenv then
+    getgenv().Toggles = Toggles
+    getgenv().Options = Options
+end
 
 local cheat = {
-    Library = loadstring(game:HttpGet('https://raw.githubusercontent.com/some1strange/builds/refs/heads/main/LinoriaModded.lua'))(),
+    Library = {
+        Notify = function(_, text)
+            Rayfield:Notify({ Title = "Waster ware", Content = text, Duration = 3 })
+        end,
+        CreateWindow = function(_, cfg)
+            local Window = Rayfield:CreateWindow({
+                Name = cfg.Title or "Waster ware",
+                LoadingTitle = cfg.Title or "Waster ware",
+                LoadingSubtitle = "Loaded",
+                ConfigurationSaving = { Enabled = false },
+                KeySystem = false
+            })
+            
+            local linoriaWindow = {}
+            function linoriaWindow:AddTab(name)
+                local rTab = Window:CreateTab(name)
+                
+                local linoriaTab = {}
+                function linoriaTab:AddLeftTabbox()
+                    local box = {}
+                    function box:AddTab(boxName)
+                        rTab:CreateSection(boxName)
+                        return linoriaTab
+                    end
+                    return box
+                end
+                function linoriaTab:AddRightTabbox()
+                    local box = {}
+                    function box:AddTab(boxName)
+                        rTab:CreateSection(boxName)
+                        return linoriaTab
+                    end
+                    return box
+                end
+                
+                function linoriaTab:AddToggle(id, opts)
+                    local t = rTab:CreateToggle({
+                        Name = opts.Text,
+                        CurrentValue = opts.Default or false,
+                        Flag = id,
+                        Callback = function(v)
+                            if opts.Callback then opts.Callback(v) end
+                        end
+                    })
+                    local tObj = {}
+                    function tObj:AddColorPicker(cId, cOpts)
+                        rTab:CreateColorPicker({
+                            Name = opts.Text .. " Color",
+                            Color = cOpts.Default or Color3.new(1,1,1),
+                            Flag = cId,
+                            Callback = function(v)
+                                if cOpts.Callback then cOpts.Callback(v) end
+                            end
+                        })
+                        return tObj
+                    end
+                    function tObj:AddKeyPicker(kId, kOpts)
+                        rTab:CreateKeybind({
+                            Name = kOpts.Text,
+                            CurrentKeybind = kOpts.Default or "None",
+                            HoldToInteract = false,
+                            Flag = kId,
+                            Callback = function(v)
+                                if kOpts.Callback then kOpts.Callback(v) end
+                            end
+                        })
+                        return tObj
+                    end
+                    return tObj
+                end
+                
+                function linoriaTab:AddSlider(id, opts)
+                    rTab:CreateSlider({
+                        Name = opts.Text,
+                        Range = {opts.Min or 0, opts.Max or 100},
+                        Increment = (opts.Rounding and opts.Rounding == 0) and 1 or 0.1,
+                        CurrentValue = opts.Default or opts.Min,
+                        Flag = id,
+                        Callback = function(v)
+                            if opts.Callback then opts.Callback(v) end
+                        end
+                    })
+                    return linoriaTab
+                end
+                
+                function linoriaTab:AddDropdown(id, opts)
+                    local currentOpt = opts.Values[1]
+                    if type(opts.Default) == "number" and opts.Values[opts.Default] then
+                        currentOpt = opts.Values[opts.Default]
+                    elseif type(opts.Default) == "string" then
+                        currentOpt = opts.Default
+                    end
+                    
+                    local d = rTab:CreateDropdown({
+                        Name = opts.Text,
+                        Options = opts.Values,
+                        CurrentOption = {currentOpt},
+                        MultipleOptions = opts.Multi or false,
+                        Flag = id,
+                        Callback = function(v)
+                            local val = (type(v) == "table") and v[1] or v
+                            if opts.Callback then opts.Callback(val) end
+                        end
+                    })
+                    local dObj = {}
+                    function dObj:SetValues(newVals)
+                        d:Refresh(newVals, true)
+                    end
+                    return dObj
+                end
+                
+                function linoriaTab:AddLabel(text)
+                    local lbl = rTab:CreateLabel(text)
+                    local lObj = {}
+                    function lObj:SetText(t)
+                        lbl:Set(t)
+                    end
+                    return lObj
+                end
+                
+                function linoriaTab:AddButton(text, callback)
+                    rTab:CreateButton({
+                        Name = text,
+                        Callback = callback
+                    })
+                    return linoriaTab
+                end
+                
+                function linoriaTab:AddDependencyBox()
+                    local db = {}
+                    function db:AddToggle(...) return linoriaTab:AddToggle(...) end
+                    function db:AddSlider(...) return linoriaTab:AddSlider(...) end
+                    function db:AddDropdown(...) return linoriaTab:AddDropdown(...) end
+                    function db:AddLabel(...) return linoriaTab:AddLabel(...) end
+                    function db:AddButton(...) return linoriaTab:AddButton(...) end
+                    function db:AddColorPicker(...) return db end
+                    return db
+                end
+                
+                return linoriaTab
+            end
+            
+            return linoriaWindow
+        end
+    },
     drawings = {},
     connections = {}
 }
